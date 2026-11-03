@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl"
+       class="numeric"
+       version="1.0"
+       default-locale="en-US">
+  <info>
+    <title>Plasma Science and Technology (IOP/ASIPP)</title>
+    <title-short>PST</title-short>
+    <id>http://www.zotero.org/styles/plasma-science-and-technology</id>
+    <link href="http://www.zotero.org/styles/plasma-science-and-technology" rel="self"/>
+    <link href="https://iopscience.iop.org/journal/1009-0630" rel="documentation"/>
+    <author>
+      <name>Doubao</name>
+    </author>
+    <category citation-format="numeric"/>
+    <category field="physics"/>
+    <updated>2026-11-03T00:00:00+08:00</updated>
+    <summary>Plasma Science and Technology (PST), published by IOP Publishing on behalf of the Institute of Plasma Physics, CAS. Numeric style; surname first with given-name initials without periods; et al for 4+ authors; journal articles omit title and issue.</summary>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+
+  <locale>
+    <terms>
+      <term name="et-al">et al</term>
+    </terms>
+  </locale>
+
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout suffix="." delimiter=", ">
+      <text variable="citation-number" prefix="[" suffix="]"/>
+    </layout>
+  </citation>
+
+  <bibliography et-al-min="4" et-al-use-first="1"
+                second-field-align="flush"
+                entry-spacing="0" line-spacing="1">
+    <layout>
+      <text variable="citation-number" prefix="[" suffix="]"/>
+      <group delimiter=" ">
+        <names variable="author">
+          <name et-al-min="4" et-al-use-first="1"
+                initialize-with=""
+                delimiter=", "
+                delimiter-precedes-last="never"
+                and="text">
+            <name-part name="family" suffix=" "/>
+            <name-part name="given"/>
+          </name>
+          <et-al> et al</et-al>
+        </names>
+
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+
+        <choose>
+          <if type="article-journal">
+            <text variable="container-title" font-style="italic"/>
+            <text variable="volume"/>
+            <text variable="page"/>
+          </if>
+
+          <else-if type="thesis">
+            <text variable="title"/>
+            <choose>
+              <if variable="genre">
+                <text variable="genre"/>
+              </if>
+              <else>
+                <text value="PhD Thesis"/>
+              </else>
+            </choose>
+            <group delimiter=", ">
+              <text variable="publisher"/>
+              <text variable="publisher-place"/>
+            </group>
+          </else-if>
+
+          <else-if type="paper-conference">
+            <text variable="title"/>
+            <group delimiter=" ">
+              <text value="In:"/>
+              <text variable="container-title" font-style="italic"/>
+              <group>
+                <text variable="publisher-place" suffix=": "/>
+                <text variable="publisher"/>
+              </group>
+              <date variable="issued">
+                <date-part name="year"/>
+              </date>
+              <text variable="page" prefix=": "/>
+            </group>
+          </else-if>
+
+          <else-if type="book">
+            <text variable="title" font-style="italic"/>
+            <group prefix=" (" suffix=")">
+              <text variable="publisher-place" suffix=": "/>
+              <text variable="publisher"/>
+            </group>
+          </else-if>
+
+          <else-if type="report">
+            <text variable="title"/>
+            <text variable="number"/>
+            <group>
+              <text variable="publisher-place" suffix=": "/>
+              <text variable="publisher"/>
+            </group>
+          </else-if>
+
+          <else>
+            <text variable="title"/>
+            <text variable="container-title"/>
+            <text variable="page"/>
+          </else>
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+</style>
